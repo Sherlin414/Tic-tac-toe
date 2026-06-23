@@ -1,0 +1,85 @@
+* { margin: 0; padding: 0; box-sizing: border-box; }
+
+body {
+  height: 100vh;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: #000;
+  color: #fff;
+  font-family: Arial, sans-serif;
+  overflow: hidden;
+}
+
+.container { text-align: center; position: relative; z-index: 2; }
+
+h1 {
+  margin-bottom: 16px;
+  text-shadow: 0 0 20px #0ff, 0 0 40px #0ff;
+}
+
+#status {
+  margin: 8px 0 16px;
+  font-weight: bold;
+  text-shadow: 0 0 10px #fff, 0 0 20px #0ff;
+}
+
+.board {
+  position: relative;
+  display: grid;
+  grid-template-columns: repeat(3, 120px);
+  grid-template-rows: repeat(3, 120px);
+  gap: 10px;
+  margin: 0 auto 16px;
+}
+
+.cell {
+  width: 120px; height: 120px;
+  border: 2px solid #0ff;
+  border-radius: 10px;
+  background: #000;
+  display: flex; align-items: center; justify-content: center;
+  font-size: 3rem; cursor: pointer;
+  color: #fff;
+  text-shadow: 0 0 15px currentColor, 0 0 30px currentColor;
+  transition: box-shadow .2s;
+}
+.cell:hover { box-shadow: 0 0 15px #0ff, 0 0 30px #0ff; }
+
+.cell.X { color: #ff0040; text-shadow: 0 0 20px #ff0040, 0 0 40px #ff0040; }
+.cell.O { color: #00eaff; text-shadow: 0 0 20px #00eaff, 0 0 40px #00eaff; }
+.cell.win {
+  box-shadow: 0 0 20px #fff, inset 0 0 15px rgba(255,255,255,.15);
+}
+
+
+#win-line {
+  --line-color: #0ff;
+  position: absolute;
+  left: 0; top: 0;
+  width: 0;
+  height: 8px;
+  background: var(--line-color);
+  box-shadow: 0 0 18px var(--line-color), 0 0 36px var(--line-color);
+  border-radius: 6px;
+  transform-origin: left center;
+  opacity: 0;
+  transition: width .3s ease, opacity .2s ease;
+}
+#win-line.show { opacity: 1; }
+
+
+#fireworks {
+  position: fixed;
+  top: 0; left: 0;
+  width: 100%; height: 100%;
+  pointer-events: none;
+  z-index: 1;
+}
+
+button {
+  background: #0ff; color: #000; border: 0;
+  padding: 10px 20px; border-radius: 24px; cursor: pointer;
+  box-shadow: 0 0 15px #0ff, 0 0 30px #0ff;
+}
+button:hover { background: #03c6d9; }
